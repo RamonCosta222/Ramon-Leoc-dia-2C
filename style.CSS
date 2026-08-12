@@ -1,0 +1,100 @@
+/* Variáveis de cores para facilitar a troca de tema (Alto Contraste) */
+:root {
+    --cor-fundo: #f4f4f9;
+    --cor-texto: #1a1a1a;
+    --cor-painel: #e0e0e0;
+    --cor-botao: #ffffff;
+    --cor-botao-texto: #000000;
+    --cor-foco: #0056b3;
+}
+
+/* Tema de Alto Contraste */
+body.alto-contraste {
+    --cor-fundo: #000000;
+    --cor-texto: #ffffff;
+    --cor-painel: #1a1a1a;
+    --cor-botao: #ffff00;
+    --cor-botao-texto: #000000;
+    --cor-foco: #ffff00;
+}
+
+/* Reset básico e tipografia acessível (baseada em rem para escalar) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px; /* Tamanho base, será alterado via JS */
+}
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Link invisível que aparece apenas quando focado pelo teclado */
+.pular-navegacao {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    padding: 8px;
+    z-index: 100;
+    transition: top 0.2s;
+    text-decoration: underline;
+}
+
+.pular-navegacao:focus {
+    top: 0;
+    outline: 3px solid var(--cor-foco);
+}
+
+/* Painel de Acessibilidade */
+.painel-acessibilidade {
+    background-color: var(--cor-painel);
+    padding: 1rem;
+    text-align: center;
+}
+
+.controles button {
+    background-color: var(--cor-botao);
+    color: var(--cor-botao-texto);
+    border: 2px solid var(--cor-texto);
+    padding: 0.5rem 1rem;
+    margin: 0.2rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+/* Contorno claro para quem navega por teclado */
+button:focus, a:focus {
+    outline: 3px solid var(--cor-foco);
+    outline-offset: 2px;
+}
+
+/* Estrutura do Texto */
+main {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+p {
+    font-size: 1.125rem;
+    margin-bottom: 1.2rem;
+    text-align: justify;
+}
